@@ -1,0 +1,8 @@
+# Maven / NetBeans
+RecycleTech/target/
+RecycleTech/nbproject/private/
+RecycleTech/nbactions*.xml
+*.class
+*.war
+.idea/
+.vscode/
