@@ -56,7 +56,7 @@
                     <fieldset class="bloco">
                         <legend>Adicionar Materiais à Coleta</legend>
                         <div class="row g-2 align-items-end">
-                            <div class="col-md-4"><label class="form-label">Material:</label>
+                            <div class="col-md-3"><label class="form-label">Material:</label>
                                 <select class="form-select" id="selMaterial">
                                     <option value="">Selecione um material...</option>
                                     <c:forEach items="${materiais}" var="m"><option value="${m.id}"><c:out value="${m.nome}"/></option></c:forEach>
@@ -73,7 +73,7 @@
                                 <select class="form-select" id="selDestino">
                                     <c:forEach items="${opcoes.destinos}" var="op"><option value="${op.key}">${op.value}</option></c:forEach>
                                 </select></div>
-                            <div class="col-md-1"><button type="button" class="btn btn-light border w-100" onclick="adicionarItem()">Adicionar</button></div>
+                            <div class="col-md-2"><button type="button" class="btn btn-light border w-100" onclick="adicionarItem()">Adicionar</button></div>
                         </div>
                     </fieldset>
 

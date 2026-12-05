@@ -8,14 +8,14 @@
     <a href="${ctx}/cidadao/solicitacoes?acao=nova" class="btn btn-success"><span class="material-symbols-outlined">add</span> Nova solicitação</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>Código</th><th>Solicitada em</th><th>Data da coleta</th><th>Turno</th><th>Itens</th><th>Peso est.</th><th>Status</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="a">
         <tr>
             <td><strong>${a.codigoRastreio}</strong></td>
-            <td><rt:data valor="${a.dataSolicitacao}"/></td>
-            <td><rt:data valor="${a.dataAgendada}"/></td>
+            <td class="text-nowrap"><rt:data valor="${a.dataSolicitacao}"/></td>
+            <td class="text-nowrap"><rt:data valor="${a.dataAgendada}"/></td>
             <td>${opcoes.turnos[a.turnoPreferido]}</td>
             <td><c:out value="${a.descricaoItens}"/></td>
             <td><fmt:formatNumber value="${a.pesoEstimadoKg}"/> kg</td>
@@ -33,6 +33,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="8" class="text-muted">Você ainda não fez nenhuma solicitação.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

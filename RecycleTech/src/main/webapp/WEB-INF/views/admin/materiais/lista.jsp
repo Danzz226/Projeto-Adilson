@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/materiais?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo material</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Código</th><th>Nome</th><th>Categoria</th><th>Unidade</th><th>Perigoso</th><th>R$/kg</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -32,6 +32,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="9" class="text-muted">Nenhum material cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

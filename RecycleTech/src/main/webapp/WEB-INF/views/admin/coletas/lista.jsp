@@ -8,13 +8,13 @@
     <a href="${ctx}/admin/coletas?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo lançamento</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Data</th><th>Agendamento</th><th>Solicitante</th><th>Rota</th><th>Funcionário</th><th>Peso total</th><th>Certificado</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
         <tr>
             <td><strong>${o.id}</strong></td>
-            <td><rt:data valor="${o.dataColeta}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.dataColeta}"/></td>
             <td>${empty o.codigoRastreio ? '-' : o.codigoRastreio}</td>
             <td><c:out value="${o.solicitanteNome}"/></td>
             <td><c:out value="${o.rotaNome}"/></td>
@@ -33,6 +33,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="9" class="text-muted">Nenhuma coleta registrada.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

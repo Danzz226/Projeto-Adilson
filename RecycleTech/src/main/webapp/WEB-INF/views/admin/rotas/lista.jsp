@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/rotas?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Nova rota</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Nome</th><th>Dia</th><th>Turno</th><th>Horário</th><th>Veículo</th><th>Motorista</th><th>Distância</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -17,7 +17,7 @@
             <td><c:out value="${o.nome}"/></td>
             <td>${opcoes.diasSemana[o.diaSemana]}</td>
             <td>${opcoes.turnos[o.turno]}</td>
-            <td><rt:data valor="${o.horarioInicio}"/> - <rt:data valor="${o.horarioFim}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.horarioInicio}"/> - <rt:data valor="${o.horarioFim}"/></td>
             <td>${o.veiculoPlaca}</td>
             <td><c:out value="${o.motoristaNome}"/></td>
             <td><fmt:formatNumber value="${o.distanciaKm}"/> km</td>
@@ -34,6 +34,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="10" class="text-muted">Nenhuma rota cadastrada.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

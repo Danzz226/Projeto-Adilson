@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/usuarios?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo usuário</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Nome</th><th>E-mail (login)</th><th>Perfil</th><th>Último acesso</th><th>Tentativas</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -17,7 +17,7 @@
             <td><c:out value="${o.nomeExibicao}"/></td>
             <td><c:out value="${o.login}"/></td>
             <td>${opcoes.perfis[o.perfil]}</td>
-            <td><rt:data valor="${o.ultimoAcesso}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.ultimoAcesso}"/></td>
             <td>${o.tentativasLogin >= 5 ? '<span class="badge bg-danger">Bloqueado</span>' : o.tentativasLogin}</td>
             <td>${o.ativo ? 'Sim' : 'Não'}</td>
             <td class="text-nowrap">
@@ -31,6 +31,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="8" class="text-muted">Nenhum usuário cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

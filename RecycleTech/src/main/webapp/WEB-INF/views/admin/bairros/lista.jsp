@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/bairros?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo bairro</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Nome</th><th>Região</th><th>Cidade/UF</th><th>Faixa de CEP</th><th>População</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -31,6 +31,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="8" class="text-muted">Nenhum bairro cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

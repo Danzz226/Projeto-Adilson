@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/funcionarios?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo funcionário</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Nome</th><th>CPF</th><th>Cargo</th><th>Telefone</th><th>Admissão</th><th>Usuário</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -18,7 +18,7 @@
             <td>${o.cpf}</td>
             <td>${opcoes.cargos[o.cargo]}</td>
             <td><c:out value="${o.telefone}"/></td>
-            <td><rt:data valor="${o.dataAdmissao}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.dataAdmissao}"/></td>
             <td><c:out value="${o.usuarioLogin}"/></td>
             <td>${o.ativo ? 'Sim' : 'Não'}</td>
             <td class="text-nowrap">
@@ -32,6 +32,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="9" class="text-muted">Nenhum funcionário cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

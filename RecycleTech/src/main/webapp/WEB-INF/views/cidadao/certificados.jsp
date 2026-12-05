@@ -5,21 +5,21 @@
 
 <h2 class="mb-3">Meus certificados de descarte</h2>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>Certificado</th><th>Solicitação</th><th>Data da coleta</th><th>Peso total</th><th>Emitido em</th><th>Ação</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="c">
         <tr>
             <td><strong>${c.codigoCertificado}</strong></td>
             <td>${c.codigoRastreio}</td>
-            <td><rt:data valor="${c.dataColeta}"/></td>
+            <td class="text-nowrap"><rt:data valor="${c.dataColeta}"/></td>
             <td><fmt:formatNumber value="${c.pesoTotalKg}" minFractionDigits="2"/> kg</td>
-            <td><rt:data valor="${c.certificadoEmitidoEm}"/></td>
+            <td class="text-nowrap"><rt:data valor="${c.certificadoEmitidoEm}"/></td>
             <td><a href="${ctx}/cidadao/certificados?codigo=${c.codigoCertificado}" class="btn btn-primary btn-sm"><span class="material-symbols-outlined">zoom_in</span> Ver</a></td>
         </tr>
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="6" class="text-muted">Nenhum certificado emitido ainda.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

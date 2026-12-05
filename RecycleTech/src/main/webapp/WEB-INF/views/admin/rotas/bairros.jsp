@@ -31,14 +31,14 @@
     </fieldset>
 </form>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>Ordem</th><th>Bairro</th><th>Horário previsto</th><th>Tempo (min)</th><th>Distância</th><th>Observação</th><th>Ação</th></tr></thead>
     <tbody>
     <c:forEach items="${paradas}" var="rb">
         <tr>
             <td><strong>${rb.ordem}</strong></td>
             <td><c:out value="${rb.bairroNome}"/></td>
-            <td><rt:data valor="${rb.horarioPrevisto}"/></td>
+            <td class="text-nowrap"><rt:data valor="${rb.horarioPrevisto}"/></td>
             <td>${rb.tempoEstimadoMin}</td>
             <td><fmt:formatNumber value="${rb.distanciaKm}"/> km</td>
             <td><c:out value="${rb.observacao}"/></td>
@@ -53,7 +53,7 @@
     </c:forEach>
     <c:if test="${empty paradas}"><tr><td colspan="7" class="text-muted">Nenhum bairro nesta rota.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 <a href="${ctx}/admin/rotas" class="btn btn-light border">Voltar</a>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

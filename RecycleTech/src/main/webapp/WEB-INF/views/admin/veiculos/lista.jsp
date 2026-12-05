@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/veiculos?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo veículo</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Placa</th><th>Marca/Modelo</th><th>Ano</th><th>Tipo</th><th>Capacidade</th><th>Km</th><th>Últ. manutenção</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -20,7 +20,7 @@
             <td>${opcoes.tiposVeiculo[o.tipo]}</td>
             <td><fmt:formatNumber value="${o.capacidadeKg}"/> kg</td>
             <td><fmt:formatNumber value="${o.kmAtual}"/></td>
-            <td><rt:data valor="${o.dataUltimaManutencao}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.dataUltimaManutencao}"/></td>
             <td>${o.ativo ? 'Sim' : 'Não'}</td>
             <td class="text-nowrap">
                 <a href="${ctx}/admin/veiculos?acao=editar&id=${o.id}" class="btn btn-warning btn-sm"><span class="material-symbols-outlined">edit</span> Editar</a>
@@ -33,6 +33,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="10" class="text-muted">Nenhum veículo cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

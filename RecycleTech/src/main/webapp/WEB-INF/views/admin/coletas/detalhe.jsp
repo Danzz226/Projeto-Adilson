@@ -65,7 +65,7 @@
     </fieldset>
 </form>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>Material</th><th>Categoria</th><th>Qtd.</th><th>Peso (kg)</th><th>Condição</th><th>Destino</th><th>Valor</th><th>Ação</th></tr></thead>
     <tbody>
     <c:forEach items="${coleta.itens}" var="it">
@@ -89,7 +89,7 @@
     <c:if test="${empty coleta.itens}"><tr><td colspan="8" class="text-muted">Nenhum item nesta coleta.</td></tr></c:if>
     </tbody>
     <tfoot><tr><th colspan="3" class="text-end">Peso total:</th><th colspan="5"><fmt:formatNumber value="${coleta.pesoTotalKg}" minFractionDigits="2"/> kg</th></tr></tfoot>
-</table>
+</table></div>
 <a href="${ctx}/admin/coletas" class="btn btn-light border">Voltar</a>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

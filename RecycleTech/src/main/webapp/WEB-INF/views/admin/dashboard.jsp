@@ -48,21 +48,21 @@
             <strong>Solicitações pendentes</strong>
             <a href="${ctx}/admin/agendamentos?status=pendente" class="small">Ver todas</a></div>
             <div class="card-body p-0">
-                <table class="table tabela-crud mb-0">
+                <div class="table-responsive"><table class="table tabela-crud mb-0">
                     <thead><tr><th>Código</th><th>Solicitante</th><th>Data</th><th>Bairro</th><th></th></tr></thead>
                     <tbody>
                     <c:forEach items="${pendentes}" var="a">
                         <tr>
                             <td>${a.codigoRastreio}</td>
                             <td><c:out value="${a.solicitanteNome}"/></td>
-                            <td><rt:data valor="${a.dataAgendada}"/></td>
+                            <td class="text-nowrap"><rt:data valor="${a.dataAgendada}"/></td>
                             <td><c:out value="${a.bairroNome}"/></td>
                             <td><a class="btn btn-warning btn-sm" href="${ctx}/admin/agendamentos?acao=editar&id=${a.id}">Editar</a></td>
                         </tr>
                     </c:forEach>
                     <c:if test="${empty pendentes}"><tr><td colspan="5" class="text-muted">Nenhuma solicitação pendente.</td></tr></c:if>
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
     </div>

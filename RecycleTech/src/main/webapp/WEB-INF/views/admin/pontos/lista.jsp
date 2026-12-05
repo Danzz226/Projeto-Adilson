@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/pontos?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo ponto</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Nome</th><th>Endereço</th><th>Bairro</th><th>Horário</th><th>Dias</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -17,7 +17,7 @@
             <td><c:out value="${o.nome}"/></td>
             <td><c:out value="${o.logradouro}, ${o.numero}"/></td>
             <td><c:out value="${o.bairroNome}"/></td>
-            <td><rt:data valor="${o.horarioAbertura}"/> às <rt:data valor="${o.horarioFechamento}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.horarioAbertura}"/> às <rt:data valor="${o.horarioFechamento}"/></td>
             <td><c:out value="${o.diasFuncionamento}"/></td>
             <td>${o.ativo ? 'Sim' : 'Não'}</td>
             <td class="text-nowrap">
@@ -32,6 +32,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="8" class="text-muted">Nenhum ponto de coleta cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

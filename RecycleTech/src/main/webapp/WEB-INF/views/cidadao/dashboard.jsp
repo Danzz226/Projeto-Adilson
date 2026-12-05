@@ -24,13 +24,13 @@
         <strong>Últimas solicitações</strong><a href="${ctx}/cidadao/solicitacoes" class="small">Ver todas</a>
     </div>
     <div class="card-body p-0">
-        <table class="table tabela-crud mb-0 align-middle">
+        <div class="table-responsive"><table class="table tabela-crud mb-0 align-middle">
             <thead><tr><th>Código</th><th>Data</th><th>Itens</th><th>Status</th><th></th></tr></thead>
             <tbody>
             <c:forEach items="${solicitacoes}" var="a">
                 <tr>
                     <td>${a.codigoRastreio}</td>
-                    <td><rt:data valor="${a.dataAgendada}"/></td>
+                    <td class="text-nowrap"><rt:data valor="${a.dataAgendada}"/></td>
                     <td><c:out value="${a.descricaoItens}"/></td>
                     <td><c:set var="st" value="${a.status}"/><%@ include file="/WEB-INF/views/inc/status.jspf" %></td>
                     <td><a href="${ctx}/cidadao/rastrear?codigo=${a.codigoRastreio}" class="btn btn-primary btn-sm"><span class="material-symbols-outlined">search</span> Rastrear</a></td>
@@ -38,7 +38,7 @@
             </c:forEach>
             <c:if test="${empty solicitacoes}"><tr><td colspan="5" class="text-muted">Você ainda não fez nenhuma solicitação.</td></tr></c:if>
             </tbody>
-        </table>
+        </table></div>
     </div>
 </div>
 

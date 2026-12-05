@@ -29,7 +29,7 @@
     </fieldset>
 </form>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>Material</th><th>Unidade</th><th>Capacidade máx.</th><th>Qtd. atual</th><th>Aceita desde</th><th>Observação</th><th>Ação</th></tr></thead>
     <tbody>
     <c:forEach items="${aceitos}" var="pm">
@@ -38,7 +38,7 @@
             <td>${pm.unidadeMedida}</td>
             <td><fmt:formatNumber value="${pm.capacidadeMaxima}"/></td>
             <td><fmt:formatNumber value="${pm.quantidadeAtual}"/></td>
-            <td><rt:data valor="${pm.aceitaDesde}"/></td>
+            <td class="text-nowrap"><rt:data valor="${pm.aceitaDesde}"/></td>
             <td><c:out value="${pm.observacao}"/></td>
             <td>
                 <form method="post" action="${ctx}/admin/pontos" onsubmit="return confirm('Remover este material do ponto?')">
@@ -51,7 +51,7 @@
     </c:forEach>
     <c:if test="${empty aceitos}"><tr><td colspan="7" class="text-muted">Nenhum material cadastrado neste ponto.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 <a href="${ctx}/admin/pontos" class="btn btn-light border">Voltar</a>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

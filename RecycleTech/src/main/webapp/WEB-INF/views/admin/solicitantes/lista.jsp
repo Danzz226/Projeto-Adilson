@@ -8,7 +8,7 @@
     <a href="${ctx}/admin/solicitantes?acao=novo" class="btn btn-success"><span class="material-symbols-outlined">add</span> Novo solicitante</a>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Tipo</th><th>Nome / Razão social</th><th>CPF/CNPJ</th><th>Telefone</th><th>E-mail</th><th>Bairro</th><th>Ativo</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -32,6 +32,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="9" class="text-muted">Nenhum solicitante cadastrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>

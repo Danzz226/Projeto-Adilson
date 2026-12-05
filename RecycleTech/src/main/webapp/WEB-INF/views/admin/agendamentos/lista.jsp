@@ -16,7 +16,7 @@
     </c:forEach>
 </div>
 
-<table class="table tabela-crud bg-white shadow-sm align-middle">
+<div class="table-responsive"><table class="table tabela-crud bg-white shadow-sm align-middle">
     <thead><tr><th>#</th><th>Código</th><th>Solicitante</th><th>Data</th><th>Turno</th><th>Bairro</th><th>Rota</th><th>Status</th><th>Ações</th></tr></thead>
     <tbody>
     <c:forEach items="${lista}" var="o">
@@ -24,7 +24,7 @@
             <td><strong>${o.id}</strong></td>
             <td>${o.codigoRastreio}</td>
             <td><c:out value="${o.solicitanteNome}"/></td>
-            <td><rt:data valor="${o.dataAgendada}"/></td>
+            <td class="text-nowrap"><rt:data valor="${o.dataAgendada}"/></td>
             <td>${opcoes.turnos[o.turnoPreferido]}</td>
             <td><c:out value="${o.bairroNome}"/></td>
             <td><c:out value="${empty o.rotaNome ? '-' : o.rotaNome}"/></td>
@@ -61,6 +61,6 @@
     </c:forEach>
     <c:if test="${empty lista}"><tr><td colspan="9" class="text-muted">Nenhum agendamento encontrado.</td></tr></c:if>
     </tbody>
-</table>
+</table></div>
 
 <%@ include file="/WEB-INF/views/inc/rodape.jspf" %>
