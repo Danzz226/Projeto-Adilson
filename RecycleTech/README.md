@@ -45,6 +45,17 @@ Aplicação web Java (Servlets + JSP + JDBC) com MySQL e Bootstrap.
 | coleta | 12 | coleta realizada, código do certificado → `agendamento`/`rota`, `funcionario` |
 | item_coleta | 10 | o que foi recolhido (`coleta` × `material` × peso em kg) |
 
+### Versão simples (4 tabelas)
+
+`database/recycletech_simples.sql` cria o banco `recycletech_simples`, uma versão mínima
+para estudo e testes: `usuario`, `ponto_coleta`, `material` e `descarte`
+(quem descartou, o quê, onde, quando, peso e status), com dados de exemplo.
+Não substitui o banco completo usado pelo backend Java.
+
+```
+mysql -u root -p < database/recycletech_simples.sql
+```
+
 ## Arquitetura (MVC)
 
 ```
