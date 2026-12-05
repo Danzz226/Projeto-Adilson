@@ -1,0 +1,74 @@
+/* RecycleTech - ajustes sobre o Bootstrap 5.3 (exemplo "Sidebars") */
+body {
+    background-color: #f4f6f8;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    font-size: 20px;
+}
+
+/* Menu lateral */
+.sidebar {
+    width: 280px;
+    min-height: 100vh;
+}
+
+.sidebar .nav-link {
+    color: #34495e;
+}
+
+.sidebar .nav-link.active {
+    color: #fff;
+}
+
+.sidebar .logo {
+    font-size: 32px;
+    color: #198754;
+}
+
+/* Área de conteúdo */
+.conteudo {
+    padding: 30px;
+}
+
+/* Tabela no estilo da aula 12 (tabela3.html) */
+.tabela-crud thead th {
+    background-color: #2c3e50;
+    color: #fff;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tabela-crud tbody tr:hover {
+    background-color: #dfe6e9;
+}
+
+/* Telas de lançamento (aula 13) */
+fieldset.bloco {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 10px 20px 15px;
+    margin-bottom: 20px;
+}
+
+fieldset.bloco legend {
+    float: none;
+    width: auto;
+    font-size: 16px;
+    color: #0d6efd;
+    padding: 0 8px;
+}
+
+.cartao-login {
+    max-width: 440px;
+    margin: 60px auto;
+}
+
+@media print {
+    .sidebar, .no-print {
+        display: none !important;
+    }
+}
