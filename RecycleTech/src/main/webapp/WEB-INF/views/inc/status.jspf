@@ -1,0 +1,7 @@
+<%-- Selo colorido do status do agendamento. Antes de incluir: <c:set var="st" value="..."/> --%>
+<c:choose>
+    <c:when test="${st == 'pendente'}"><span class="badge bg-warning text-dark">Pendente</span></c:when>
+    <c:when test="${st == 'agendado'}"><span class="badge bg-primary">Agendado</span></c:when>
+    <c:when test="${st == 'concluido'}"><span class="badge bg-success">Concluído</span></c:when>
+    <c:otherwise><span class="badge bg-secondary">Cancelado</span></c:otherwise>
+</c:choose>
